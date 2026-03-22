@@ -1,7 +1,7 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
 import './App.css'
 import type { Task } from './types/task'
-import { createTaskApi, getTasksApi } from './services/crudApi'
+import { createTaskApi, getTasksApi, updateTaskApi } from './services/crudApi'
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([])
@@ -42,6 +42,16 @@ function App() {
     }
   }
 
+  const toggleTask = async (task: Task): Promise<void> => {
+    setErrorMessage('')
+    try {
+      const updatedTask = await updateTaskApi(task.id, { completed: !task.completed })
+      setTasks((prevTasks) => prevTasks.map((prevTask) => (prevTask.id === task.id ? updatedTask : prevTask)))
+    } catch (error) {
+      setErrorMessage('Failed to update task')
+    }
+  }
+
   return (
     <>
       <main>
@@ -64,6 +74,9 @@ function App() {
           {tasks.map((task) => (
             <li key={task.id}>
               <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>{task.title}</span>
+              <button type="button" onClick={() => toggleTask(task)}>
+                {task.completed ? '✅' : '⬜'}
+              </button>
             </li>
           ))}
         </ul>
