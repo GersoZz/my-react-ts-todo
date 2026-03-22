@@ -52,6 +52,22 @@ function App() {
     }
   }
 
+  const renameTask = async (task: Task): Promise<void> => {
+    const newTitle = prompt('Enter a new title for the task')
+    if (newTitle === null) return
+
+    const trimmedTitle = newTitle.trim()
+    if (trimmedTitle === '') return
+
+    setErrorMessage('')
+    try {
+      const updatedTask = await updateTaskApi(task.id, { title: trimmedTitle })
+      setTasks((prevTasks) => prevTasks.map((prevTask) => (prevTask.id === task.id ? updatedTask : prevTask)))
+    } catch (error) {
+      setErrorMessage('Failed to update task')
+    }
+  }
+
   return (
     <>
       <main>
@@ -76,6 +92,9 @@ function App() {
               <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>{task.title}</span>
               <button type="button" onClick={() => toggleTask(task)}>
                 {task.completed ? '✅' : '⬜'}
+              </button>
+              <button type="button" onClick={() => renameTask(task)}>
+                ✏️
               </button>
             </li>
           ))}
