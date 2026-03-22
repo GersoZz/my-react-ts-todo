@@ -79,14 +79,17 @@ function App() {
   }
 
   return (
-    <>
-      <main>
-        <h1>Todo List</h1>
-        {isLoading && <p>Loading tasks...</p>}
-        {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
-        <p>Total tasks: {tasks.length}</p>
+    <main className="app-container">
+      <section className="todo-card">
+        <header className="todo-header">
+          <h1>Todo List</h1>
+          <p className="task-counter">Total tasks: {tasks.length}</p>
+        </header>
 
-        <form onSubmit={handleSubmit}>
+        {isLoading && <p className="status-message">Loading tasks...</p>}
+        {errorMessage && <p className="status-message error-message">{errorMessage}</p>}
+
+        <form className="task-form" onSubmit={handleSubmit}>
           <input
             type="text"
             placeholder="Add a task"
@@ -96,24 +99,26 @@ function App() {
           <button type="submit">Add</button>
         </form>
 
-        <ul>
+        <ul className="task-list">
           {tasks.map((task) => (
-            <li key={task.id}>
-              <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>{task.title}</span>
-              <button type="button" onClick={() => toggleTask(task)}>
-                {task.completed ? '✅' : '⬜'}
-              </button>
-              <button type="button" onClick={() => renameTask(task)}>
-                ✏️
-              </button>
-              <button type="button" onClick={() => removeTask(task.id)}>
-                🗑️
-              </button>
+            <li key={task.id} className="task-item">
+              <span className={task.completed ? 'task-title completed' : 'task-title'}>{task.title}</span>
+              <div className="task-actions">
+                <button type="button" className="icon-btn" onClick={() => toggleTask(task)}>
+                  {task.completed ? '✅' : '⬜'}
+                </button>
+                <button type="button" className="icon-btn" onClick={() => renameTask(task)}>
+                  ✏️
+                </button>
+                <button type="button" className="icon-btn" onClick={() => removeTask(task.id)}>
+                  🗑️
+                </button>
+              </div>
             </li>
           ))}
         </ul>
-      </main>
-    </>
+      </section>
+    </main>
   )
 }
 
