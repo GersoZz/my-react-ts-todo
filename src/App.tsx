@@ -1,10 +1,15 @@
-import { useState, type SubmitEvent } from 'react'
+import { useEffect, useState, type SubmitEvent } from 'react'
 import './App.css'
 import type { Task } from './types/task'
+import { loadTasks, saveTasks } from './services/taskStorage'
 
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([])
+  const [tasks, setTasks] = useState<Task[]>(() => loadTasks())
   const [title, setTitle] = useState('')
+
+  useEffect(() => {
+    saveTasks(tasks)
+  }, [tasks])
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
