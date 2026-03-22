@@ -1,7 +1,7 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
 import './App.css'
 import type { Task } from './types/task'
-import { createTaskApi, getTasksApi, updateTaskApi } from './services/crudApi'
+import { createTaskApi, deleteTaskApi, getTasksApi, updateTaskApi } from './services/crudApi'
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([])
@@ -68,6 +68,16 @@ function App() {
     }
   }
 
+  const removeTask = async (taskId: number): Promise<void> => {
+    setErrorMessage('')
+    try {
+      await deleteTaskApi(taskId)
+      setTasks((prevTasks) => prevTasks.filter((prevTask) => prevTask.id !== taskId))
+    } catch (error) {
+      setErrorMessage('Failed to delete task')
+    }
+  }
+
   return (
     <>
       <main>
@@ -95,6 +105,9 @@ function App() {
               </button>
               <button type="button" onClick={() => renameTask(task)}>
                 ✏️
+              </button>
+              <button type="button" onClick={() => removeTask(task.id)}>
+                🗑️
               </button>
             </li>
           ))}
