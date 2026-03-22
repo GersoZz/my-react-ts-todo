@@ -22,6 +22,18 @@ function App() {
     setTitle('')
   }
 
+  const toggleTask = (taskId: number) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) => {
+        if (task.id === taskId) {
+          return { ...task, completed: !task.completed }
+        } else {
+          return task
+        }
+      }),
+    )
+  }
+
   return (
     <>
       <main>
@@ -41,7 +53,10 @@ function App() {
         <ul>
           {tasks.map((task) => (
             <li key={task.id}>
-              {task.title} {task.completed ? '✅' : '⬜'}
+              <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>{task.title}</span>
+              <button type="button" onClick={() => toggleTask(task.id)}>
+                {task.completed ? '✅' : '⬜'}
+              </button>
             </li>
           ))}
         </ul>
