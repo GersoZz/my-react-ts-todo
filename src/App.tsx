@@ -38,6 +38,24 @@ function App() {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId))
   }
 
+  const renameTask = (taskId: number) => {
+    const newTitle = prompt('Enter new title for the task:')
+    if (newTitle === null) return
+
+    const trimmedTitle = newTitle.trim()
+    if (trimmedTitle === '') return
+
+    setTasks((prevTasks) =>
+      prevTasks.map((task) => {
+        if (task.id === taskId) {
+          return { ...task, title: trimmedTitle }
+        } else {
+          return task
+        }
+      }),
+    )
+  }
+
   return (
     <>
       <main>
@@ -57,9 +75,17 @@ function App() {
         <ul>
           {tasks.map((task) => (
             <li key={task.id}>
-              <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>{task.title}</span>
+              <span
+                style={{ textDecoration: task.completed ? 'line-through' : 'none' }}
+                onDoubleClick={() => renameTask(task.id)}
+              >
+                {task.title}
+              </span>
               <button type="button" onClick={() => toggleTask(task.id)}>
                 {task.completed ? '✅' : '⬜'}
+              </button>
+              <button type="button" onClick={() => renameTask(task.id)}>
+                ✏️
               </button>
               <button type="button" onClick={() => deleteTask(task.id)}>
                 🗑️
